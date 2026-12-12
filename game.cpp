@@ -1911,6 +1911,19 @@ int16 Game::doExternalAction(const char *action) {
 	} else if (strcmp(action, "getquest") == 0) {
 		return _player.selectedQuest;
 
+	} else if (strcmp(action, "coal") == 0) {
+		Screen *screen = _vm->screen();
+		screen->showMouseCursor(false);
+		for (int i = 0; i < 48 && !_vm->shouldQuit(); ++i) {
+			screen->clearScreen();
+			_vm->panel()->draw();
+			screen->gfxUpdate();
+		}
+		screen->showMouseCursor(true);
+
+	} else if (strcmp(action, "flushobj") == 0) {
+		_vm->panel()->finishObjectAnimation();
+
 	} else if (strcmp(action, "sleepon") == 0) {
 		setNight();
 		_vm->ambientStop();

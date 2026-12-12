@@ -37,6 +37,8 @@ public:
 	~Panel();
 
 	void update();
+	void draw();
+	void finishObjectAnimation();
 	void showLoading(bool isLoading, bool clearScreen = false);
 	void suppressLoading() { _suppressLoading++; }
 	void allowLoading() { if (_suppressLoading > 0) _suppressLoading--; }

@@ -64,6 +64,21 @@ void Panel::clear() {
 	memcpy(_panelBuf, _panelData, SCREEN_W * PANEL_H);
 }
 
+void Panel::draw() {
+	if (_isEnabled)
+		_vm->screen()->drawPanel(_panelBuf);
+	else
+		_vm->screen()->clearPanel();
+}
+
+void Panel::finishObjectAnimation() {
+	// KOM's flushobj waits for the current animation timer to reach zero, not for the queue to empty.
+	while (_gotObjTime && !_vm->shouldQuit()) {
+		update();
+		_vm->screen()->gfxUpdate();
+	}
+}
+
 void Panel::update() {
 	_isDirty = false;
 	enable(true);
@@ -87,7 +102,7 @@ void Panel::update() {
 	if (_isLoading)
 		return;
 
-	_vm->screen()->drawPanel(_panelBuf);
+	draw();
 
 	// Draw got and lost objects
 
@@ -212,7 +227,7 @@ void Panel::showLoading(bool isLoading, bool clearScreen) {
 		_isLoading = isLoading;
 
 		update();
-		_vm->screen()->drawPanel(_panelBuf);
+		draw();
 
 		Actor *mouse = _vm->actorMan()->getMouse();
 		if (_isLoading) {
